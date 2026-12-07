@@ -1,14 +1,10 @@
 import os
-
-while True:
-    if wpis == "Q":
-        print("Kod to:", "".join(kod))
-        break
-
+def sprawdz(wpis, kod, znaki):
     proba = list(wpis)
+
     if len(proba) != 4 or any(z not in znaki for z in proba):
         print("Wpisz dokładnie 4 znaki (litery A-Z bez polskich znaków i cyfry).")
-        continue
+        return False
 
     for i in range(4):
         if proba[i] == kod[i]:
@@ -17,9 +13,13 @@ while True:
             kolor = "\033[30;43m"
         else:
             kolor = "\033[97;100m"
+
         print(f"{kolor} {proba[i]} \033[0m", end="")
+
     print()
 
     if proba == kod:
         print("Brawo, zgadłeś!")
-        break
+        return True
+
+    return False
