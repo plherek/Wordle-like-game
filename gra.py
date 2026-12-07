@@ -1,19 +1,6 @@
 import os
-import random
-
-os.system("")
-
-znaki = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M",
-         "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
-         "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
-
-kod = random.sample(znaki, 4)
-
-print("Zgadnij 4-znakowy kod. Wpisz Q, aby wyjść.")
 
 while True:
-    wpis = input("Podaj kod: ").upper()
-
     if wpis == "Q":
         print("Kod to:", "".join(kod))
         break
