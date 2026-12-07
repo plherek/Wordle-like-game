@@ -1,25 +1,18 @@
-import os
 def sprawdz(wpis, kod, znaki):
     proba = list(wpis)
 
     if len(proba) != 4 or any(z not in znaki for z in proba):
-        print("Wpisz dokładnie 4 znaki (litery A-Z bez polskich znaków i cyfry).")
-        return False
+        return False, False, [], []
+
+    zielone = []
+    zolte = []
 
     for i in range(4):
         if proba[i] == kod[i]:
-            kolor = "\033[30;42m"
+            zielone.append(i)
         elif proba[i] in kod:
-            kolor = "\033[30;43m"
-        else:
-            kolor = "\033[97;100m"
+            zolte.append(i)
 
-        print(f"{kolor} {proba[i]} \033[0m", end="")
+    wygrana = proba == list(kod)
 
-    print()
-
-    if proba == kod:
-        print("Brawo, zgadłeś!")
-        return True
-
-    return False
+    return True, wygrana, zielone, zolte
