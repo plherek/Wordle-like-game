@@ -7,4 +7,3 @@ def losowanie():
         znaki.remove(a)
         kod=kod+a
     return kod
-print(losowanie())
