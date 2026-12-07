@@ -5,5 +5,3 @@ def losowanie():
     for i in range(4):
         kod=kod+random.choice(znaki)
     return kod
-
-print(losowanie())
